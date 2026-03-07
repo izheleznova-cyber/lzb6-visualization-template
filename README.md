@@ -3,96 +3,84 @@
 
 Laboratory Work 6
 
-Seeing Data: Visualization with Matplotlib and Seaborn
+Визуализация данных с помощью Matplotlib и Seaborn.
 
 Objective
 
-Learn how to visualize engineering data using Python libraries:
-
+Узнайте, как визуализировать инженерные данные с помощью библиотек Python:
 NumPy
-
 Matplotlib
-
 Seaborn
 
-and continue practicing Git commits as steps of development.
+и продолжать практиковать использование Git-коммитов в качестве этапов разработки.
 
-Problem Description
-We simulate a simple drone battery discharge model.
-
-The battery level decreases linearly over time.
+Описание задачи
+Мы моделируем простой процесс разряда батареи дрона.
+Уровень заряда батареи снижается линейно со временем.
 
 Model:
-
 battery(t) = battery_capacity − k * t
 
 Where:
-
 battery_capacity — initial battery level
-
 k — discharge rate
-
 t — time
 
-Step-by-step tasks
-Your commits must reflect development steps.
+Пошаговые задачи
+Ваши коммиты должны отражать этапы разработки.
 
-Step 1 – Generate data
-Create arrays for:
+Шаг 1 – Генерация данных
+Создайте массивы для:
+* time
+* battery level
 
-time
-
-battery level
-
-Commit message:
-
+Сообщение коммита:
 step1 generate simulation data
-Step 2 – First plot
-Create a simple plot using matplotlib.
 
-Commit message:
 
+Шаг 2 – Первый план
+Создайте простой график с помощью библиотеки matplotlib.
+
+Сообщение коммита:
 step2 first matplotlib plot
-Step 3 – Improve the plot
+
+
+Шаг 3 – Улучшите сюжет 
 Add:
+* title
+* axis labels
+* grid
 
-title
-
-axis labels
-
-grid
-
-Commit message:
-
+Сообщение коммита:
 step3 improve plot labels
-Step 4 – Apply seaborn style
-Use seaborn to improve the visualization style.
 
-Commit message:
+Шаг 4 – Применение стиля seaborn
+Используйте seaborn для улучшения стиля визуализации.
 
+Сообщение коммита:
 step4 seaborn style
-Step 5 – Final visualization
-Improve the plot:
 
-add markers
 
-add fill under the curve
+Шаг 5 – Окончательная визуализация
+Улучшите график
+* add markers
+* add fill under the curve
 
-Commit message:
-
+Сообщение коммита:
 step5 final visualization
-Requirements
-Your repository must contain:
 
-working Python script
 
-at least 5 meaningful commits
+Требования
+Ваш репозиторий должен содержать:
+
+рабочий скрипт на Python
+
+как минимум 5 содержательных коммитов
+
 
 Bonus (optional)
 Try to:
 
 change colors
-
 compare two discharge rates
-
 add legend
