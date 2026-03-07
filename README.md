@@ -1,8 +1,12 @@
 # lzb6-visualization-template
 Шаблон лабораторной работы по визуализации траектории дрона
+
 Laboratory Work 6
+
 Seeing Data: Visualization with Matplotlib and Seaborn
+
 Objective
+
 Learn how to visualize engineering data using Python libraries:
 
 NumPy
