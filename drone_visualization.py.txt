@@ -35,7 +35,8 @@ def plot_data(time, battery):
 
     plt.grid(True)
 
-    plt.show()
+    plt.savefig("battery_plot.png")
+    plt.close()
 
 
 def main():
@@ -49,4 +50,5 @@ def main():
 
 
 if __name__ == "__main__":
+
     main()
