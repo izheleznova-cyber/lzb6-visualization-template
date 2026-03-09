@@ -1,86 +1,114 @@
+Please! Do not copy code from other students.
+Each experiment is uniquely generated from your GitHub username.
+
+
+
 # lzb6-visualization-template
-Шаблон лабораторной работы по визуализации траектории дрона
-
 Laboratory Work 6
-
-Визуализация данных с помощью Matplotlib и Seaborn.
+Drone Data Visualization
 
 Objective
+Learn how to visualize engineering data using Python libraries:
 
-Узнайте, как визуализировать инженерные данные с помощью библиотек Python:
 NumPy
+
 Matplotlib
+
 Seaborn
 
-и продолжать практиковать использование Git-коммитов в качестве этапов разработки.
+and practice Git commits as stages of development.
 
-Описание задачи
-Мы моделируем простой процесс разряда батареи дрона.
-Уровень заряда батареи снижается линейно со временем.
+Experiment Description
+We simulate a simple battery discharge process of a drone.
+
+The battery level decreases approximately linearly over time.
 
 Model:
-battery(t) = battery_capacity − k * t
 
+battery(t) = battery_capacity − k * t
 Where:
+
 battery_capacity — initial battery level
+
 k — discharge rate
+
 t — time
 
-Пошаговые задачи
-Ваши коммиты должны отражать этапы разработки.
+Each student generates individual experiment parameters based on their GitHub username.
 
-Шаг 1 – Генерация данных
-Создайте массивы для:
-* time
-* battery level
+Tasks
+Your commits must reflect development steps.
 
-Сообщение коммита:
+Step 1 — Generate simulation data
+Create arrays for:
+
+time
+
+battery level
+
+Commit message:
+
 step1 generate simulation data
+Step 2 — First matplotlib plot
+Create a simple plot using matplotlib.
 
+Commit message:
 
-Шаг 2 – Первый план
-Создайте простой график с помощью библиотеки matplotlib.
-
-Сообщение коммита:
 step2 first matplotlib plot
-
-
-Шаг 3 – Улучшите сюжет 
+Step 3 — Improve plot readability
 Add:
-* title
-* axis labels
-* grid
 
-Сообщение коммита:
+title
+
+axis labels
+
+grid
+
+Commit message:
+
 step3 improve plot labels
+Step 4 — Apply seaborn style
+Use seaborn to improve visualization style.
 
-Шаг 4 – Применение стиля seaborn
-Используйте seaborn для улучшения стиля визуализации.
+Commit message:
 
-Сообщение коммита:
 step4 seaborn style
+Step 5 — Final visualization
+Improve the plot:
 
+add markers
 
-Шаг 5 – Окончательная визуализация
-Улучшите график
-* add markers
-* add fill under the curve
+fill area under the curve
 
-Сообщение коммита:
+Commit message:
+
 step5 final visualization
+Running the program
+Run the script:
 
+python3 lab6_visualization.py
+The program will generate a figure:
 
-Требования
-Ваш репозиторий должен содержать:
+battery_plot.png
+Repository Requirements
+Your repository must contain:
 
-рабочий скрипт на Python
+Python script
 
-как минимум 5 содержательных коммитов
+generated visualization
 
+at least 3–5 meaningful commits
 
 Bonus (optional)
 Try to:
 
 change colors
+
 compare two discharge rates
+
 add legend
+
+plot multiple drones
+
+Instructor Note
+Each experiment contains a unique signature based on GitHub username and execution environment, allowing verification of individual work.
