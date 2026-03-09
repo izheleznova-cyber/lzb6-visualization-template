@@ -36,9 +36,13 @@ username = "your_github_username"
 
 def generate_data():
 
+    # unique seed from username
     seed = sum(ord(c) for c in username)
 
     np.random.seed(seed)
+
+    # unique experiment ID
+    experiment_id = abs(hash(username)) % 10000
 
     battery_capacity = 90 + seed % 20
     discharge_rate = 0.4 + (seed % 10) * 0.02
@@ -46,9 +50,12 @@ def generate_data():
 
     time = np.linspace(0, flight_time, 120)
 
-    battery = battery_capacity - discharge_rate * time
+    # small random noise to make curves different
+    noise = np.random.normal(0, 0.3, size=time.shape)
 
-    return time, battery, seed
+    battery = battery_capacity - discharge_rate * time + noise
+
+    return time, battery, seed, experiment_id
 
 
 # ------------------------------------------------
@@ -58,7 +65,7 @@ def generate_data():
 # step2 first matplotlib plot
 # ------------------------------------------------
 
-def create_plot(time, battery, seed):
+def create_plot(time, battery, seed, experiment_id):
 
     sns.set_style("darkgrid")
 
@@ -79,10 +86,11 @@ def create_plot(time, battery, seed):
 # step3 improve plot labels
 # ------------------------------------------------
 
-    # TODO:
-    # add title
-    # add axis labels
+    plt.title(f"Drone Battery Discharge Simulation | Experiment {experiment_id}")
 
+    plt.xlabel("Time (minutes)")
+
+    plt.ylabel("Battery level (%)")
 
 
 # ------------------------------------------------
@@ -92,10 +100,16 @@ def create_plot(time, battery, seed):
 # step4 seaborn style
 # ------------------------------------------------
 
-    # TODO:
-    # change seaborn style
-    # experiment with colors
+    sns.set_style("whitegrid")
 
+    plt.plot(
+        time,
+        battery,
+        color="blue",
+        marker="o",
+        markersize=4,
+        linewidth=2
+    )
 
 
 # ------------------------------------------------
@@ -106,10 +120,11 @@ def create_plot(time, battery, seed):
 # step5 final visualization
 # ------------------------------------------------
 
-    # TODO:
-    # add markers
-    # fill area under curve
-
+    plt.fill_between(
+        time,
+        battery,
+        alpha=0.2
+    )
 
 
 # ------------------------------------------------
@@ -142,16 +157,35 @@ def create_plot(time, battery, seed):
 
 
 # ------------------------------------------------
+# Experiment logging
+# ------------------------------------------------
+
+def log_experiment(username, experiment_id):
+
+    author = getpass.getuser()
+    machine = socket.gethostname()
+    timestamp = datetime.datetime.now()
+
+    log_line = f"{timestamp} | student:{username} | pc:{machine} | experiment:{experiment_id}\n"
+
+    with open("experiment_log.txt", "a") as f:
+        f.write(log_line)
+
+# ------------------------------------------------
 # Main program
 # ------------------------------------------------
 
+
 def main():
 
-    time, battery, seed = generate_data()
+time, battery, seed, experiment_id = generate_data()
 
-    create_plot(time, battery, seed)
+create_plot(time, battery, seed, experiment_id)
+
+log_experiment(username, experiment_id)
 
 
 if __name__ == "__main__":
     main()
+
 
