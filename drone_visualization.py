@@ -177,15 +177,12 @@ def log_experiment(username, experiment_id):
 
 
 def main():
+    time, battery, seed, experiment_id = generate_data()
 
-time, battery, seed, experiment_id = generate_data()
+    create_plot(time, battery, seed, experiment_id)
 
-create_plot(time, battery, seed, experiment_id)
-
-log_experiment(username, experiment_id)
+    log_experiment(username, experiment_id)
 
 
 if __name__ == "__main__":
     main()
-
-
